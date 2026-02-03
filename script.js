@@ -1,8 +1,3 @@
-/* ===================================
-   NAVIGATION SCROLL BEHAVIOR
-   =================================== */
-
-// Add scrolled class to navbar when user scrolls
 window.addEventListener("scroll", () => {
   const navbar = document.getElementById("navbar");
   if (window.scrollY > 100) {
@@ -11,10 +6,6 @@ window.addEventListener("scroll", () => {
     navbar.classList.remove("scrolled");
   }
 });
-
-/* ===================================
-   MOBILE NAVIGATION TOGGLE
-   =================================== */
 
 const navToggle = document.getElementById("navToggle");
 const navMenu = document.querySelector(".nav-menu");
@@ -36,7 +27,6 @@ if (navToggle) {
     }
   });
 
-  // Close menu when clicking a link
   const navLinks = document.querySelectorAll(".nav-menu a");
   navLinks.forEach((link) => {
     link.addEventListener("click", () => {
@@ -49,15 +39,10 @@ if (navToggle) {
   });
 }
 
-/* ===================================
-   SMOOTH SCROLLING FOR ANCHOR LINKS
-   =================================== */
-
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   anchor.addEventListener("click", function (e) {
     const href = this.getAttribute("href");
 
-    // Skip if href is just "#" (used for modal triggers, etc.)
     if (href === "#") {
       e.preventDefault();
       return;
@@ -78,11 +63,6 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   });
 });
 
-/* ===================================
-   SCROLL REVEAL ANIMATIONS
-   =================================== */
-
-// Simple intersection observer for fade-in effects
 const observerOptions = {
   threshold: 0.1,
   rootMargin: "0px 0px -50px 0px",
@@ -97,7 +77,6 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, observerOptions);
 
-// Apply to specific elements
 const animateElements = document.querySelectorAll(
   ".collection-card, .creator-card, .gallery-item",
 );
@@ -108,56 +87,32 @@ animateElements.forEach((el) => {
   observer.observe(el);
 });
 
-/* ===================================
-   IMAGE LAZY LOADING ENHANCEMENT
-   =================================== */
-
-// Add loading indicator for images
+s;
 document.addEventListener("DOMContentLoaded", () => {
   const images = document.querySelectorAll("img[src]");
 
   images.forEach((img) => {
-    // Add loading class
     img.classList.add("loading");
 
-    // Remove loading class when image is loaded
     img.addEventListener("load", () => {
       img.classList.remove("loading");
       img.style.opacity = "1";
     });
-
-    // Handle loading errors
     img.addEventListener("error", () => {
       img.classList.remove("loading");
-      // Set a dark placeholder background
       img.style.backgroundColor = "#1C1C1C";
     });
   });
 });
 
-/* ===================================
-   GALLERY ITEM CLICK HANDLER
-   =================================== */
-
-// Handle gallery item clicks (can be extended to open lightbox/modal)
 const galleryItems = document.querySelectorAll(".gallery-item");
 
 galleryItems.forEach((item) => {
   item.addEventListener("click", () => {
-    // Placeholder for lightbox/modal functionality
-    // Can be extended to show full-screen image viewer
     console.log("Gallery item clicked - implement lightbox here");
-
-    // Example: You could add a lightbox modal here
-    // openLightbox(item.querySelector('img').src);
   });
 });
 
-/* ===================================
-   SUBSCRIPTION BUTTON HANDLERS
-   =================================== */
-
-// Handle all subscription/CTA button clicks
 const ctaButtons = document.querySelectorAll(
   ".btn-primary, .btn-accent, .nav-cta",
 );
@@ -176,10 +131,6 @@ ctaButtons.forEach((button) => {
     }
   });
 });
-
-/* ===================================
-   PARALLAX EFFECT FOR HERO/HEADER
-   =================================== */
 
 const heroImage = document.querySelector(".hero-image img, .header-image img");
 
@@ -221,15 +172,9 @@ priceOptions.forEach((option) => {
   });
 });
 
-/* ===================================
-   RESPONSIVE IMAGE HANDLING
-   =================================== */
-
-// Adjust layout based on viewport size
 function handleResize() {
   const width = window.innerWidth;
 
-  // Adjust grid layouts for very small screens
   if (width < 480) {
     document.querySelectorAll(".grid-4").forEach((grid) => {
       grid.style.gridTemplateColumns = "1fr";
@@ -240,28 +185,6 @@ function handleResize() {
 window.addEventListener("resize", handleResize);
 handleResize(); // Call on load
 
-/* ===================================
-   FORM VALIDATION (if forms are added)
-   =================================== */
-
-// Placeholder for subscription form validation
-function validateSubscriptionForm(formData) {
-  // Add email validation, payment validation, etc.
-  const email = formData.get("email");
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-  if (!emailRegex.test(email)) {
-    return { valid: false, message: "Please enter a valid email address" };
-  }
-
-  return { valid: true };
-}
-
-/* ===================================
-   LOCAL STORAGE FOR USER PREFERENCES
-   =================================== */
-
-// Save user preferences (e.g., content filters, favorites)
 const savePreference = (key, value) => {
   try {
     localStorage.setItem(key, JSON.stringify(value));
