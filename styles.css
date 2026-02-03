@@ -617,6 +617,8 @@ p {
 
 .header-title {
     margin-bottom: var(--spacing-sm);
+    color: var(--color-white);
+
 }
 
 .header-subtitle {
@@ -668,7 +670,7 @@ p {
     font-size: 0.9rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: var(--color-light-gray);
+    color: var(--color-black);
 }
 
 .intro-image img {
