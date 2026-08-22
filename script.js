@@ -87,7 +87,6 @@ animateElements.forEach((el) => {
   observer.observe(el);
 });
 
-s;
 document.addEventListener("DOMContentLoaded", () => {
   const images = document.querySelectorAll("img[src]");
 
